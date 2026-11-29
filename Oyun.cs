@@ -12,6 +12,7 @@ public class Oyun
     public int Skor { get; private set; }
     public int Hiz { get; private set; }
     public OyunDurumu Durum { get; set; }
+    public int EnYuksekSkor { get; private set; }
 
     public Oyun()
     {
@@ -35,5 +36,33 @@ public class Oyun
         {
             Hiz++;
         }
+    }
+
+    public bool RekorMu()
+    {
+        if (Skor > EnYuksekSkor)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public void EnYuksekSkoruOku(string dosya)
+    {
+        if (File.Exists(dosya))
+        {
+            string yazi = File.ReadAllText(dosya);
+            int sayi;
+            if (int.TryParse(yazi, out sayi))
+            {
+                EnYuksekSkor = sayi;
+            }
+        }
+    }
+
+    public void EnYuksekSkoruKaydet(string dosya)
+    {
+        EnYuksekSkor = Skor;
+        File.WriteAllText(dosya, EnYuksekSkor.ToString());
     }
 }

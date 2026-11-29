@@ -6,6 +6,7 @@ public partial class Form1 : Form
     Engel[] engeller = new Engel[2];
     Oyun oyun = new Oyun();
     Random rastgele = new Random();
+    string skorDosyasi = Application.StartupPath + "\\enyuksekskor.txt";
 
     public Form1()
     {
@@ -21,6 +22,15 @@ public partial class Form1 : Form
         catch
         {
             picKus.BackColor = Color.Gold;
+        }
+
+        try
+        {
+            oyun.EnYuksekSkoruOku(skorDosyasi);
+        }
+        catch
+        {
+            MessageBox.Show("En yüksek skor dosyası okunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         YeniOyun();
@@ -41,7 +51,7 @@ public partial class Form1 : Form
 
     void SkorYaz()
     {
-        lblSkor.Text = "Skor: " + oyun.Skor + "   Hız: " + oyun.Hiz;
+        lblSkor.Text = "Skor: " + oyun.Skor + "   Hız: " + oyun.Hiz + "   Rekor: " + oyun.EnYuksekSkor;
     }
 
     private void timer1_Tick(object sender, EventArgs e)
@@ -67,6 +77,7 @@ public partial class Form1 : Form
             if (engeller[i].CarpiyorMu(picKus))
             {
                 OyunBitti();
+                return;
             }
         }
 
@@ -80,7 +91,23 @@ public partial class Form1 : Form
     {
         timer1.Stop();
         oyun.Durum = OyunDurumu.Bitti;
-        lblDurum.Text = "GAME OVER\nSkor: " + oyun.Skor + "\nTekrar için Yeni Oyun";
+
+        string mesaj = "GAME OVER\nSkor: " + oyun.Skor;
+        if (oyun.RekorMu())
+        {
+            try
+            {
+                oyun.EnYuksekSkoruKaydet(skorDosyasi);
+                mesaj = mesaj + " (Yeni rekor!)";
+                SkorYaz();
+            }
+            catch
+            {
+                MessageBox.Show("En yüksek skor kaydedilemedi.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        lblDurum.Text = mesaj + "\nTekrar için Yeni Oyun";
         lblDurum.Visible = true;
     }
 
