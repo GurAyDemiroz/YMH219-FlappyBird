@@ -4,8 +4,8 @@ public partial class Form1 : Form
 {
     Kus kus;
     Engel[] engeller = new Engel[2];
+    Oyun oyun = new Oyun();
     Random rastgele = new Random();
-    int hiz = 5;
 
     public Form1()
     {
@@ -34,22 +34,43 @@ public partial class Form1 : Form
 
         for (int i = 0; i < engeller.Length; i++)
         {
-            engeller[i].Hareket(hiz);
+            engeller[i].Hareket(oyun.Hiz);
+
             if (engeller[i].EkrandanCiktiMi())
             {
                 engeller[i].Konumlandir(ClientSize.Width, picZemin.Top, rastgele);
+            }
+
+            if (engeller[i].Gecildi == false && engeller[i].Ust.Right < picKus.Left)
+            {
+                engeller[i].Gecildi = true;
+                oyun.SkorArtir();
+                lblSkor.Text = "Skor: " + oyun.Skor;
+            }
+
+            if (engeller[i].CarpiyorMu(picKus))
+            {
+                OyunBitti();
             }
         }
 
         if (picKus.Bottom >= picZemin.Top)
         {
-            timer1.Stop();
+            OyunBitti();
         }
+    }
+
+    void OyunBitti()
+    {
+        timer1.Stop();
+        oyun.Durum = OyunDurumu.Bitti;
+        lblDurum.Text = "GAME OVER\nSkor: " + oyun.Skor;
+        lblDurum.Visible = true;
     }
 
     private void Form1_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Space)
+        if (e.KeyCode == Keys.Space && oyun.Durum == OyunDurumu.Oynaniyor)
         {
             kus.Zipla();
             e.SuppressKeyPress = true;

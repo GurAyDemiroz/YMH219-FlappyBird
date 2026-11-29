@@ -29,6 +29,8 @@ partial class Form1
     private void InitializeComponent()
     {
         components = new System.ComponentModel.Container();
+        lblSkor = new Label();
+        lblDurum = new Label();
         picKus = new PictureBox();
         picZemin = new PictureBox();
         picUst1 = new PictureBox();
@@ -43,6 +45,30 @@ partial class Form1
         ((System.ComponentModel.ISupportInitialize)picUst2).BeginInit();
         ((System.ComponentModel.ISupportInitialize)picAlt2).BeginInit();
         SuspendLayout();
+        //
+        // lblSkor
+        //
+        lblSkor.AutoSize = true;
+        lblSkor.BackColor = Color.Transparent;
+        lblSkor.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        lblSkor.Location = new Point(10, 10);
+        lblSkor.Name = "lblSkor";
+        lblSkor.Size = new Size(84, 25);
+        lblSkor.TabIndex = 6;
+        lblSkor.Text = "Skor: 0";
+        //
+        // lblDurum
+        //
+        lblDurum.BackColor = Color.White;
+        lblDurum.BorderStyle = BorderStyle.FixedSingle;
+        lblDurum.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        lblDurum.Location = new Point(45, 220);
+        lblDurum.Name = "lblDurum";
+        lblDurum.Size = new Size(360, 110);
+        lblDurum.TabIndex = 7;
+        lblDurum.Text = "GAME OVER";
+        lblDurum.TextAlign = ContentAlignment.MiddleCenter;
+        lblDurum.Visible = false;
         //
         // picKus
         //
@@ -114,6 +140,8 @@ partial class Form1
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.SkyBlue;
         ClientSize = new Size(450, 600);
+        Controls.Add(lblDurum);
+        Controls.Add(lblSkor);
         Controls.Add(picKus);
         Controls.Add(picUst1);
         Controls.Add(picAlt1);
@@ -134,6 +162,7 @@ partial class Form1
         ((System.ComponentModel.ISupportInitialize)picUst2).EndInit();
         ((System.ComponentModel.ISupportInitialize)picAlt2).EndInit();
         ResumeLayout(false);
+        PerformLayout();
     }
 
     #endregion
@@ -145,4 +174,6 @@ partial class Form1
     private PictureBox picUst2;
     private PictureBox picAlt2;
     private System.Windows.Forms.Timer timer1;
+    private Label lblSkor;
+    private Label lblDurum;
 }

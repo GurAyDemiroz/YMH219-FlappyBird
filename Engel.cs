@@ -5,12 +5,14 @@ public class Engel
     public PictureBox Ust { get; set; }
     public PictureBox Alt { get; set; }
     public int Bosluk { get; set; }
+    public bool Gecildi { get; set; }
 
     public Engel(PictureBox ust, PictureBox alt)
     {
         this.Ust = ust;
         this.Alt = alt;
         this.Bosluk = 150;
+        this.Gecildi = false;
     }
 
     public void Hareket(int hiz)
@@ -39,5 +41,16 @@ public class Engel
         Alt.Left = x;
         Alt.Top = ustBoy + Bosluk;
         Alt.Height = zeminY - Alt.Top;
+
+        Gecildi = false;
+    }
+
+    public bool CarpiyorMu(PictureBox kus)
+    {
+        if (kus.Bounds.IntersectsWith(Ust.Bounds) || kus.Bounds.IntersectsWith(Alt.Bounds))
+        {
+            return true;
+        }
+        return false;
     }
 }
