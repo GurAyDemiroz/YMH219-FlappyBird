@@ -66,10 +66,8 @@ Windows 11'de çalışırken:
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
-- Windows Forms'ta saydam kontroller arkalarındaki diğer kontrolleri değil yalnızca formun arka planını gösteriyor. Bu yüzden kuşun etrafında boru üstünde arka plan rengi görünüyordu; kuşun PictureBox'ını resmin şekline göre kırparak (`Region`) çözdüm.
-- Çarpışma kontrolü dikdörtgenlerle yapılıyor. Kuş resminin kenarlarında boşluk olduğu için kuşun kutusunu biraz küçülttüm.
 - Ses efekti yok.
-- Windows Forms kullandığı için sadece Windows'ta çalışıyor.
+- Sadece Windows'ta çalışır.
 
 ## Görseller
 
