@@ -1,0 +1,43 @@
+namespace YMH219_FlappyBird;
+
+public class Engel
+{
+    public PictureBox Ust { get; set; }
+    public PictureBox Alt { get; set; }
+    public int Bosluk { get; set; }
+
+    public Engel(PictureBox ust, PictureBox alt)
+    {
+        this.Ust = ust;
+        this.Alt = alt;
+        this.Bosluk = 150;
+    }
+
+    public void Hareket(int hiz)
+    {
+        Ust.Left = Ust.Left - hiz;
+        Alt.Left = Alt.Left - hiz;
+    }
+
+    public bool EkrandanCiktiMi()
+    {
+        if (Ust.Right < 0)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public void Konumlandir(int x, int zeminY, Random rastgele)
+    {
+        int ustBoy = rastgele.Next(50, zeminY - Bosluk - 50);
+
+        Ust.Left = x;
+        Ust.Top = 0;
+        Ust.Height = ustBoy;
+
+        Alt.Left = x;
+        Alt.Top = ustBoy + Bosluk;
+        Alt.Height = zeminY - Alt.Top;
+    }
+}
