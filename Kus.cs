@@ -26,7 +26,7 @@ public class Kus
             bolgeler[i] = BolgeOlustur((Bitmap)kareler[i]);
         }
         Resim.Image = kareler[0];
-        Resim.Region = bolgeler[0];
+        Resim.Region = bolgeler[0].Clone();
     }
 
     Region BolgeOlustur(Bitmap resim)
@@ -61,7 +61,7 @@ public class Kus
                 kareNo = 0;
             }
             Resim.Image = kareler[kareNo];
-            Resim.Region = bolgeler[kareNo];
+            Resim.Region = bolgeler[kareNo].Clone();
         }
     }
 
