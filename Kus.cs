@@ -34,4 +34,11 @@ public class Kus
             DusmeHizi = 0;
         }
     }
+
+    public void BaslangicaAl(int x, int y)
+    {
+        Resim.Left = x;
+        Resim.Top = y;
+        DusmeHizi = 0;
+    }
 }

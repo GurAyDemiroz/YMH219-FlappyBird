@@ -17,11 +17,23 @@ public class Oyun
     {
         this.Skor = 0;
         this.Hiz = 5;
-        this.Durum = OyunDurumu.Oynaniyor;
+        this.Durum = OyunDurumu.Bekliyor;
+    }
+
+    public void Sifirla()
+    {
+        Skor = 0;
+        Hiz = 5;
+        Durum = OyunDurumu.Bekliyor;
     }
 
     public void SkorArtir()
     {
         Skor++;
+
+        if (Skor % 5 == 0)
+        {
+            Hiz++;
+        }
     }
 }

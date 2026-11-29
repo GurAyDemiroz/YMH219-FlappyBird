@@ -31,6 +31,7 @@ partial class Form1
         components = new System.ComponentModel.Container();
         lblSkor = new Label();
         lblDurum = new Label();
+        btnYeniOyun = new Button();
         picKus = new PictureBox();
         picZemin = new PictureBox();
         picUst1 = new PictureBox();
@@ -69,6 +70,17 @@ partial class Form1
         lblDurum.Text = "GAME OVER";
         lblDurum.TextAlign = ContentAlignment.MiddleCenter;
         lblDurum.Visible = false;
+        //
+        // btnYeniOyun
+        //
+        btnYeniOyun.Location = new Point(335, 8);
+        btnYeniOyun.Name = "btnYeniOyun";
+        btnYeniOyun.Size = new Size(105, 32);
+        btnYeniOyun.TabIndex = 8;
+        btnYeniOyun.TabStop = false;
+        btnYeniOyun.Text = "Yeni Oyun";
+        btnYeniOyun.UseVisualStyleBackColor = true;
+        btnYeniOyun.Click += btnYeniOyun_Click;
         //
         // picKus
         //
@@ -140,6 +152,7 @@ partial class Form1
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.SkyBlue;
         ClientSize = new Size(450, 600);
+        Controls.Add(btnYeniOyun);
         Controls.Add(lblDurum);
         Controls.Add(lblSkor);
         Controls.Add(picKus);
@@ -176,4 +189,5 @@ partial class Form1
     private System.Windows.Forms.Timer timer1;
     private Label lblSkor;
     private Label lblDurum;
+    private Button btnYeniOyun;
 }

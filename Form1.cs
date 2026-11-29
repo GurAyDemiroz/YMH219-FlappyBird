@@ -23,9 +23,25 @@ public partial class Form1 : Form
             picKus.BackColor = Color.Gold;
         }
 
+        YeniOyun();
+    }
+
+    void YeniOyun()
+    {
+        timer1.Stop();
+        oyun.Sifirla();
+        kus.BaslangicaAl(80, 200);
         engeller[0].Konumlandir(ClientSize.Width, picZemin.Top, rastgele);
         engeller[1].Konumlandir(ClientSize.Width + 260, picZemin.Top, rastgele);
-        timer1.Start();
+
+        SkorYaz();
+        lblDurum.Text = "Başlamak için\nBOŞLUK tuşuna bas";
+        lblDurum.Visible = true;
+    }
+
+    void SkorYaz()
+    {
+        lblSkor.Text = "Skor: " + oyun.Skor + "   Hız: " + oyun.Hiz;
     }
 
     private void timer1_Tick(object sender, EventArgs e)
@@ -45,7 +61,7 @@ public partial class Form1 : Form
             {
                 engeller[i].Gecildi = true;
                 oyun.SkorArtir();
-                lblSkor.Text = "Skor: " + oyun.Skor;
+                SkorYaz();
             }
 
             if (engeller[i].CarpiyorMu(picKus))
@@ -64,16 +80,32 @@ public partial class Form1 : Form
     {
         timer1.Stop();
         oyun.Durum = OyunDurumu.Bitti;
-        lblDurum.Text = "GAME OVER\nSkor: " + oyun.Skor;
+        lblDurum.Text = "GAME OVER\nSkor: " + oyun.Skor + "\nTekrar için Yeni Oyun";
         lblDurum.Visible = true;
     }
 
     private void Form1_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Space && oyun.Durum == OyunDurumu.Oynaniyor)
+        if (e.KeyCode == Keys.Space)
         {
-            kus.Zipla();
+            if (oyun.Durum == OyunDurumu.Bekliyor)
+            {
+                oyun.Durum = OyunDurumu.Oynaniyor;
+                lblDurum.Visible = false;
+                timer1.Start();
+            }
+
+            if (oyun.Durum == OyunDurumu.Oynaniyor)
+            {
+                kus.Zipla();
+            }
+
             e.SuppressKeyPress = true;
         }
+    }
+
+    private void btnYeniOyun_Click(object sender, EventArgs e)
+    {
+        YeniOyun();
     }
 }
