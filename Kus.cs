@@ -6,11 +6,43 @@ public class Kus
     public int DusmeHizi { get; set; }
     public int YerCekimi { get; set; }
 
+    Image[] kareler = new Image[4];
+    int kareNo = 0;
+    int sayac = 0;
+
     public Kus(PictureBox resim)
     {
         this.Resim = resim;
         this.DusmeHizi = 0;
         this.YerCekimi = 1;
+    }
+
+    public void ResimleriYukle(string klasor)
+    {
+        for (int i = 0; i < kareler.Length; i++)
+        {
+            kareler[i] = Image.FromFile(klasor + "\\kus" + (i + 1) + ".png");
+        }
+        Resim.Image = kareler[0];
+    }
+
+    public void Animasyon()
+    {
+        if (kareler[0] == null)
+        {
+            return;
+        }
+
+        sayac++;
+        if (sayac % 4 == 0)
+        {
+            kareNo++;
+            if (kareNo == kareler.Length)
+            {
+                kareNo = 0;
+            }
+            Resim.Image = kareler[kareNo];
+        }
     }
 
     public void Zipla()

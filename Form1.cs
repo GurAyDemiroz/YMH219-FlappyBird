@@ -17,11 +17,12 @@ public partial class Form1 : Form
 
         try
         {
-            picKus.Image = Image.FromFile(Application.StartupPath + "\\Resimler\\kus.png");
+            kus.ResimleriYukle(Application.StartupPath + "\\Resimler");
         }
         catch
         {
             picKus.BackColor = Color.Gold;
+            MessageBox.Show("Kuş resimleri bulunamadı, oyun renkli kutularla açılacak.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         try
@@ -57,6 +58,7 @@ public partial class Form1 : Form
     private void timer1_Tick(object sender, EventArgs e)
     {
         kus.Hareket();
+        kus.Animasyon();
 
         for (int i = 0; i < engeller.Length; i++)
         {

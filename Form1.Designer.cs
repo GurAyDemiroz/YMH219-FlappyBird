@@ -87,7 +87,7 @@ partial class Form1
         picKus.BackColor = Color.Transparent;
         picKus.Location = new Point(80, 200);
         picKus.Name = "picKus";
-        picKus.Size = new Size(40, 30);
+        picKus.Size = new Size(56, 47);
         picKus.SizeMode = PictureBoxSizeMode.StretchImage;
         picKus.TabIndex = 0;
         picKus.TabStop = false;
