@@ -53,7 +53,10 @@ public class Engel
 
     public bool CarpiyorMu(PictureBox kus)
     {
-        if (kus.Bounds.IntersectsWith(Ust.Bounds) || kus.Bounds.IntersectsWith(Alt.Bounds))
+        Rectangle kutu = kus.Bounds;
+        kutu.Inflate(-8, -6);
+
+        if (kutu.IntersectsWith(Ust.Bounds) || kutu.IntersectsWith(Alt.Bounds))
         {
             return true;
         }

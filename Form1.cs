@@ -70,6 +70,12 @@ public partial class Form1 : Form
         kus.Hareket();
         kus.Animasyon();
 
+        picZemin.Left = picZemin.Left - oyun.Hiz;
+        if (picZemin.Left <= -128)
+        {
+            picZemin.Left = picZemin.Left + 128;
+        }
+
         for (int i = 0; i < engeller.Length; i++)
         {
             engeller[i].Hareket(oyun.Hiz);
