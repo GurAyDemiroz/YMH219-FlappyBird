@@ -63,7 +63,7 @@ partial class Form1
         lblDurum.BackColor = Color.White;
         lblDurum.BorderStyle = BorderStyle.FixedSingle;
         lblDurum.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
-        lblDurum.Location = new Point(45, 220);
+        lblDurum.Location = new Point(45, 290);
         lblDurum.Name = "lblDurum";
         lblDurum.Size = new Size(360, 110);
         lblDurum.TabIndex = 7;
