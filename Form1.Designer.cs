@@ -29,10 +29,60 @@ partial class Form1
     private void InitializeComponent()
     {
         components = new System.ComponentModel.Container();
+        picKus = new PictureBox();
+        picZemin = new PictureBox();
+        timer1 = new System.Windows.Forms.Timer(components);
+        ((System.ComponentModel.ISupportInitialize)picKus).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)picZemin).BeginInit();
+        SuspendLayout();
+        //
+        // picKus
+        //
+        picKus.BackColor = Color.Transparent;
+        picKus.Location = new Point(80, 200);
+        picKus.Name = "picKus";
+        picKus.Size = new Size(40, 30);
+        picKus.SizeMode = PictureBoxSizeMode.StretchImage;
+        picKus.TabIndex = 0;
+        picKus.TabStop = false;
+        //
+        // picZemin
+        //
+        picZemin.BackColor = Color.Peru;
+        picZemin.Location = new Point(0, 540);
+        picZemin.Name = "picZemin";
+        picZemin.Size = new Size(450, 60);
+        picZemin.TabIndex = 1;
+        picZemin.TabStop = false;
+        //
+        // timer1
+        //
+        timer1.Interval = 20;
+        timer1.Tick += timer1_Tick;
+        //
+        // Form1
+        //
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(800, 450);
-        Text = "Form1";
+        BackColor = Color.SkyBlue;
+        ClientSize = new Size(450, 600);
+        Controls.Add(picKus);
+        Controls.Add(picZemin);
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        KeyPreview = true;
+        MaximizeBox = false;
+        Name = "Form1";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Flappy Bird";
+        KeyDown += Form1_KeyDown;
+        ((System.ComponentModel.ISupportInitialize)picKus).EndInit();
+        ((System.ComponentModel.ISupportInitialize)picZemin).EndInit();
+        ResumeLayout(false);
     }
 
     #endregion
+
+    private PictureBox picKus;
+    private PictureBox picZemin;
+    private System.Windows.Forms.Timer timer1;
 }
