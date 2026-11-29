@@ -50,10 +50,12 @@ partial class Form1
         // lblSkor
         //
         lblSkor.AutoSize = true;
-        lblSkor.BackColor = Color.Transparent;
+        lblSkor.BackColor = Color.White;
+        lblSkor.BorderStyle = BorderStyle.FixedSingle;
         lblSkor.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
         lblSkor.Location = new Point(10, 10);
         lblSkor.Name = "lblSkor";
+        lblSkor.Padding = new Padding(4, 2, 4, 2);
         lblSkor.Size = new Size(68, 21);
         lblSkor.TabIndex = 6;
         lblSkor.Text = "Skor: 0";
