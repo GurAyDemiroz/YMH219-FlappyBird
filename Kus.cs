@@ -7,6 +7,7 @@ public class Kus
     public int YerCekimi { get; set; }
 
     Image[] kareler = new Image[4];
+    Region[] bolgeler = new Region[4];
     int kareNo = 0;
     int sayac = 0;
 
@@ -22,8 +23,26 @@ public class Kus
         for (int i = 0; i < kareler.Length; i++)
         {
             kareler[i] = Image.FromFile(klasor + "\\kus" + (i + 1) + ".png");
+            bolgeler[i] = BolgeOlustur((Bitmap)kareler[i]);
         }
         Resim.Image = kareler[0];
+        Resim.Region = bolgeler[0];
+    }
+
+    Region BolgeOlustur(Bitmap resim)
+    {
+        Region bolge = new Region(Rectangle.Empty);
+        for (int y = 0; y < resim.Height; y++)
+        {
+            for (int x = 0; x < resim.Width; x++)
+            {
+                if (resim.GetPixel(x, y).A > 100)
+                {
+                    bolge.Union(new Rectangle(x, y, 1, 1));
+                }
+            }
+        }
+        return bolge;
     }
 
     public void Animasyon()
@@ -42,6 +61,7 @@ public class Kus
                 kareNo = 0;
             }
             Resim.Image = kareler[kareNo];
+            Resim.Region = bolgeler[kareNo];
         }
     }
 
