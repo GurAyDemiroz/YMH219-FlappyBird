@@ -35,14 +35,20 @@ public class Engel
         int ustBoy = rastgele.Next(50, zeminY - Bosluk - 50);
 
         Ust.Left = x;
-        Ust.Top = 0;
-        Ust.Height = ustBoy;
+        Ust.Top = ustBoy - Ust.Height;
 
         Alt.Left = x;
         Alt.Top = ustBoy + Bosluk;
-        Alt.Height = zeminY - Alt.Top;
 
         Gecildi = false;
+    }
+
+    public void ResimVer(Image ustResim, Image altResim)
+    {
+        Ust.Image = ustResim;
+        Alt.Image = altResim;
+        Ust.BackColor = Color.Transparent;
+        Alt.BackColor = Color.Transparent;
     }
 
     public bool CarpiyorMu(PictureBox kus)

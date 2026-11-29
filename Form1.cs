@@ -15,14 +15,24 @@ public partial class Form1 : Form
         engeller[0] = new Engel(picUst1, picAlt1);
         engeller[1] = new Engel(picUst2, picAlt2);
 
+        string klasor = Application.StartupPath + "\\Resimler";
         try
         {
-            kus.ResimleriYukle(Application.StartupPath + "\\Resimler");
+            kus.ResimleriYukle(klasor);
+            BackgroundImage = Image.FromFile(klasor + "\\arkaplan.png");
+            picZemin.Image = Image.FromFile(klasor + "\\zemin.png");
+
+            Image ustBoru = Image.FromFile(klasor + "\\boru_ust.png");
+            Image altBoru = Image.FromFile(klasor + "\\boru_alt.png");
+            for (int i = 0; i < engeller.Length; i++)
+            {
+                engeller[i].ResimVer(ustBoru, altBoru);
+            }
         }
         catch
         {
             picKus.BackColor = Color.Gold;
-            MessageBox.Show("Kuş resimleri bulunamadı, oyun renkli kutularla açılacak.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Resim dosyaları bulunamadı, oyun renkli kutularla açılacak.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         try

@@ -95,49 +95,45 @@ partial class Form1
         // picZemin
         //
         picZemin.BackColor = Color.Peru;
-        picZemin.Location = new Point(0, 540);
+        picZemin.Location = new Point(0, 536);
         picZemin.Name = "picZemin";
-        picZemin.Size = new Size(450, 60);
+        picZemin.Size = new Size(900, 64);
         picZemin.TabIndex = 1;
         picZemin.TabStop = false;
         //
         // picUst1
         //
         picUst1.BackColor = Color.ForestGreen;
-        picUst1.BorderStyle = BorderStyle.FixedSingle;
-        picUst1.Location = new Point(220, 0);
+        picUst1.Location = new Point(220, -420);
         picUst1.Name = "picUst1";
-        picUst1.Size = new Size(60, 180);
+        picUst1.Size = new Size(64, 600);
         picUst1.TabIndex = 2;
         picUst1.TabStop = false;
         //
         // picAlt1
         //
         picAlt1.BackColor = Color.ForestGreen;
-        picAlt1.BorderStyle = BorderStyle.FixedSingle;
         picAlt1.Location = new Point(220, 330);
         picAlt1.Name = "picAlt1";
-        picAlt1.Size = new Size(60, 210);
+        picAlt1.Size = new Size(64, 600);
         picAlt1.TabIndex = 3;
         picAlt1.TabStop = false;
         //
         // picUst2
         //
         picUst2.BackColor = Color.ForestGreen;
-        picUst2.BorderStyle = BorderStyle.FixedSingle;
-        picUst2.Location = new Point(360, 0);
+        picUst2.Location = new Point(360, -360);
         picUst2.Name = "picUst2";
-        picUst2.Size = new Size(60, 240);
+        picUst2.Size = new Size(64, 600);
         picUst2.TabIndex = 4;
         picUst2.TabStop = false;
         //
         // picAlt2
         //
         picAlt2.BackColor = Color.ForestGreen;
-        picAlt2.BorderStyle = BorderStyle.FixedSingle;
         picAlt2.Location = new Point(360, 390);
         picAlt2.Name = "picAlt2";
-        picAlt2.Size = new Size(60, 150);
+        picAlt2.Size = new Size(64, 600);
         picAlt2.TabIndex = 5;
         picAlt2.TabStop = false;
         //
@@ -151,22 +147,24 @@ partial class Form1
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.SkyBlue;
+        BackgroundImageLayout = ImageLayout.None;
         ClientSize = new Size(450, 600);
         Controls.Add(btnYeniOyun);
         Controls.Add(lblDurum);
         Controls.Add(lblSkor);
         Controls.Add(picKus);
+        Controls.Add(picZemin);
         Controls.Add(picUst1);
         Controls.Add(picAlt1);
         Controls.Add(picUst2);
         Controls.Add(picAlt2);
-        Controls.Add(picZemin);
+        DoubleBuffered = true;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         KeyPreview = true;
         MaximizeBox = false;
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Flappy Bird";
+        Text = "Flappy Grumpy";
         KeyDown += Form1_KeyDown;
         ((System.ComponentModel.ISupportInitialize)picKus).EndInit();
         ((System.ComponentModel.ISupportInitialize)picZemin).EndInit();
