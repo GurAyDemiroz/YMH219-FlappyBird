@@ -73,8 +73,8 @@ Windows 11'de çalışırken:
 
 ## Görseller
 
-- Kuş: "Grumpy Flappy Bird" - Bevouliin (OpenGameArt, CC0)
-- Arka plan, borular ve zemin: "Flappy Bird Assets" - MegaCrash (itch.io, CC0)
+- Kuş: [Grumpy Flappy Bird Sprite Sheets](https://opengameart.org/node/47328) - Bevouliin (OpenGameArt, CC0)
+- Arka plan, borular ve zemin: [Flappy Bird Assets](https://megacrash.itch.io/flappy-bird-assets) - MegaCrash (itch.io, CC0)
 
 Görsellerin hepsi CC0 lisanslı, boyutlarını oyuna göre ayarladım.
 
